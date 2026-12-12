@@ -1,0 +1,194 @@
+[
+  {
+    "question": "Within how many business hours must a ticket get a first human response?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "Does an automated acknowledgement count as a first response?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "When should a breach warning be posted for a ticket?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "Who gets a level two escalation when a client is blocked?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "What must a breach note record after an SLA breach?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "When are breach notes reviewed?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "What do we log when a vendor invoice arrives?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "What is the three way match before invoice approval?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "What happens if invoice amount differs by more than two percent?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "Who approves invoices above five hundred thousand rupees?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "When are approved invoices paid in the payment run?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "What is the coordinator invoice approval limit?",
+    "expected_doc": "vendor-invoice"
+  },
+  {
+    "question": "How soon after signing should the kickoff call be scheduled?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "What goes in the welcome email to a new client?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "How should client credentials be received during onboarding?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "When is the first deliverable due after kickoff?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "What happens at the thirty day client review?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "When do we send the first follow-up for an unanswered request?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "How many follow-ups before marking waiting on client?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "Do automation drafts need human approval before sending?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "Can internal notes be pasted into a follow-up email?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "What tone rules apply to follow-up messages?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "What goes in a shift handover note?",
+    "expected_doc": "incident-handover"
+  },
+  {
+    "question": "What does severity one mean for an incident?",
+    "expected_doc": "incident-handover"
+  },
+  {
+    "question": "Do severity one incidents need a live handover call?",
+    "expected_doc": "incident-handover"
+  },
+  {
+    "question": "How often do we update the client during severity one?",
+    "expected_doc": "incident-handover"
+  },
+  {
+    "question": "What is severity two with a workaround?",
+    "expected_doc": "incident-handover"
+  },
+  {
+    "question": "How is task priority scored in triage?",
+    "expected_doc": "deadline-triage"
+  },
+  {
+    "question": "What if a client says as soon as possible for a deadline?",
+    "expected_doc": "deadline-triage"
+  },
+  {
+    "question": "What happens in the daily board review each morning?",
+    "expected_doc": "deadline-triage"
+  },
+  {
+    "question": "What to offer when capacity is full and deadline impossible?",
+    "expected_doc": "deadline-triage"
+  },
+  {
+    "question": "Are overdue tasks silently extended?",
+    "expected_doc": "deadline-triage"
+  },
+  {
+    "question": "When are refunds available for undelivered work?",
+    "expected_doc": "refund-requests"
+  },
+  {
+    "question": "Who approves refunds up to twenty five thousand rupees?",
+    "expected_doc": "refund-requests"
+  },
+  {
+    "question": "How long do approved refunds take to process?",
+    "expected_doc": "refund-requests"
+  },
+  {
+    "question": "How quickly acknowledge a refund request?",
+    "expected_doc": "refund-requests"
+  },
+  {
+    "question": "Is delivered and accepted work refundable?",
+    "expected_doc": "refund-requests"
+  },
+  {
+    "question": "Where should client files be stored?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "How long should external share links last before expiring?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "Where do passwords and API keys go?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "How long keep signed contracts and invoices?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "When delete temporary exports?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "What to check before sharing a file externally?",
+    "expected_doc": "data-handling"
+  },
+  {
+    "question": "Who assigns a ticket owner if none after two hours?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "What must the breach warning name about blocker and estimate?",
+    "expected_doc": "sla-escalation"
+  },
+  {
+    "question": "Which documents request before client kickoff?",
+    "expected_doc": "client-onboarding"
+  },
+  {
+    "question": "After third follow-up who is notified?",
+    "expected_doc": "follow-up-cadence"
+  },
+  {
+    "question": "What does incoming owner repeat back on handover call?",
+    "expected_doc": "incident-handover"
+  }
+]

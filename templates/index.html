@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AI Operations Assistant (local RAG demo)</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><main>
+<h1>AI Operations Assistant</h1>
+<p>Local TF-IDF retrieval over {{ chunks }} chunks from fictional SOPs:
+{{ docs|join(", ") }}. No LLM, no API key, no external calls.
+Answers are extractive with citations; low-confidence questions go to
+human review. Human approval is required before acting on any answer.</p>
+<label>Question <input id="q" size="70" placeholder="When do we escalate an SLA breach?"></label>
+<button id="ask">Ask</button>
+<pre id="out">Ask a question about the fictional SOPs.</pre>
+<script>
+document.getElementById('ask').onclick = async () => {
+  const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({question: document.getElementById('q').value})});
+  document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+};
+</script></main></body></html>

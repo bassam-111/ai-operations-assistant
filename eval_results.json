@@ -1,0 +1,683 @@
+{
+  "summary": {
+    "questions": 48,
+    "corpus_documents": 8,
+    "corpus_chunks": 32,
+    "hit_at_1": 0.9375,
+    "hit_at_3": 1.0,
+    "citation_correctness": 0.9375,
+    "answered_rate": 1.0,
+    "method": "TF-IDF cosine retrieval, extractive answers, fictional SOP corpus"
+  },
+  "rows": [
+    {
+      "question": "Within how many business hours must a ticket get a first human response?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "client-onboarding",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6645
+    },
+    {
+      "question": "Does an automated acknowledgement count as a first response?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "client-onboarding",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5358
+    },
+    {
+      "question": "When should a breach warning be posted for a ticket?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "sla-escalation",
+        "sla-escalation"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5075
+    },
+    {
+      "question": "Who gets a level two escalation when a client is blocked?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "client-onboarding",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5833
+    },
+    {
+      "question": "What must a breach note record after an SLA breach?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "sla-escalation",
+        "sla-escalation"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.524
+    },
+    {
+      "question": "When are breach notes reviewed?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "follow-up-cadence",
+        "sla-escalation"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4736
+    },
+    {
+      "question": "What do we log when a vendor invoice arrives?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "vendor-invoice",
+        "vendor-invoice",
+        "refund-requests"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5936
+    },
+    {
+      "question": "What is the three way match before invoice approval?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "vendor-invoice",
+        "refund-requests",
+        "vendor-invoice"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5825
+    },
+    {
+      "question": "What happens if invoice amount differs by more than two percent?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "vendor-invoice",
+        "vendor-invoice",
+        "refund-requests"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5279
+    },
+    {
+      "question": "Who approves invoices above five hundred thousand rupees?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "vendor-invoice",
+        "refund-requests",
+        "data-handling"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6108
+    },
+    {
+      "question": "When are approved invoices paid in the payment run?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "vendor-invoice",
+        "refund-requests",
+        "data-handling"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6712
+    },
+    {
+      "question": "What is the coordinator invoice approval limit?",
+      "expected_doc": "vendor-invoice",
+      "retrieved_docs": [
+        "refund-requests",
+        "vendor-invoice",
+        "vendor-invoice"
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "citation_correct": false,
+      "status": "answered",
+      "confidence": 0.3012
+    },
+    {
+      "question": "How soon after signing should the kickoff call be scheduled?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "client-onboarding",
+        "client-onboarding",
+        "deadline-triage"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.3319
+    },
+    {
+      "question": "What goes in the welcome email to a new client?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "sla-escalation",
+        "client-onboarding",
+        "deadline-triage"
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "citation_correct": false,
+      "status": "answered",
+      "confidence": 0.2359
+    },
+    {
+      "question": "How should client credentials be received during onboarding?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "incident-handover",
+        "client-onboarding",
+        "data-handling"
+      ],
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "citation_correct": false,
+      "status": "answered",
+      "confidence": 0.3061
+    },
+    {
+      "question": "When is the first deliverable due after kickoff?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "client-onboarding",
+        "sla-escalation",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6569
+    },
+    {
+      "question": "What happens at the thirty day client review?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "client-onboarding",
+        "data-handling",
+        "refund-requests"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5188
+    },
+    {
+      "question": "When do we send the first follow-up for an unanswered request?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "follow-up-cadence",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4765
+    },
+    {
+      "question": "How many follow-ups before marking waiting on client?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "follow-up-cadence",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.3739
+    },
+    {
+      "question": "Do automation drafts need human approval before sending?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "refund-requests",
+        "vendor-invoice"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4355
+    },
+    {
+      "question": "Can internal notes be pasted into a follow-up email?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "follow-up-cadence",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6338
+    },
+    {
+      "question": "What tone rules apply to follow-up messages?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "follow-up-cadence",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4222
+    },
+    {
+      "question": "What goes in a shift handover note?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "sla-escalation"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5115
+    },
+    {
+      "question": "What does severity one mean for an incident?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.3113
+    },
+    {
+      "question": "Do severity one incidents need a live handover call?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5705
+    },
+    {
+      "question": "How often do we update the client during severity one?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5918
+    },
+    {
+      "question": "What is severity two with a workaround?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4642
+    },
+    {
+      "question": "How is task priority scored in triage?",
+      "expected_doc": "deadline-triage",
+      "retrieved_docs": [
+        "deadline-triage",
+        "deadline-triage",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4776
+    },
+    {
+      "question": "What if a client says as soon as possible for a deadline?",
+      "expected_doc": "deadline-triage",
+      "retrieved_docs": [
+        "deadline-triage",
+        "deadline-triage",
+        "deadline-triage"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4157
+    },
+    {
+      "question": "What happens in the daily board review each morning?",
+      "expected_doc": "deadline-triage",
+      "retrieved_docs": [
+        "deadline-triage",
+        "client-onboarding",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4429
+    },
+    {
+      "question": "What to offer when capacity is full and deadline impossible?",
+      "expected_doc": "deadline-triage",
+      "retrieved_docs": [
+        "deadline-triage",
+        "deadline-triage",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5662
+    },
+    {
+      "question": "Are overdue tasks silently extended?",
+      "expected_doc": "deadline-triage",
+      "retrieved_docs": [
+        "deadline-triage",
+        "client-onboarding",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4511
+    },
+    {
+      "question": "When are refunds available for undelivered work?",
+      "expected_doc": "refund-requests",
+      "retrieved_docs": [
+        "refund-requests",
+        "refund-requests",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4597
+    },
+    {
+      "question": "Who approves refunds up to twenty five thousand rupees?",
+      "expected_doc": "refund-requests",
+      "retrieved_docs": [
+        "refund-requests",
+        "vendor-invoice",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5694
+    },
+    {
+      "question": "How long do approved refunds take to process?",
+      "expected_doc": "refund-requests",
+      "retrieved_docs": [
+        "refund-requests",
+        "refund-requests",
+        "refund-requests"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.2176
+    },
+    {
+      "question": "How quickly acknowledge a refund request?",
+      "expected_doc": "refund-requests",
+      "retrieved_docs": [
+        "refund-requests",
+        "refund-requests",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4035
+    },
+    {
+      "question": "Is delivered and accepted work refundable?",
+      "expected_doc": "refund-requests",
+      "retrieved_docs": [
+        "refund-requests",
+        "client-onboarding",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4671
+    },
+    {
+      "question": "Where should client files be stored?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling",
+        "deadline-triage",
+        "incident-handover"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.2757
+    },
+    {
+      "question": "How long should external share links last before expiring?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling",
+        "incident-handover",
+        "refund-requests"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.352
+    },
+    {
+      "question": "Where do passwords and API keys go?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4433
+    },
+    {
+      "question": "How long keep signed contracts and invoices?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling",
+        "vendor-invoice",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4244
+    },
+    {
+      "question": "When delete temporary exports?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4151
+    },
+    {
+      "question": "What to check before sharing a file externally?",
+      "expected_doc": "data-handling",
+      "retrieved_docs": [
+        "data-handling",
+        "refund-requests",
+        "vendor-invoice"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5327
+    },
+    {
+      "question": "Who assigns a ticket owner if none after two hours?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "client-onboarding",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.4664
+    },
+    {
+      "question": "What must the breach warning name about blocker and estimate?",
+      "expected_doc": "sla-escalation",
+      "retrieved_docs": [
+        "sla-escalation",
+        "follow-up-cadence",
+        "sla-escalation"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.5302
+    },
+    {
+      "question": "Which documents request before client kickoff?",
+      "expected_doc": "client-onboarding",
+      "retrieved_docs": [
+        "client-onboarding",
+        "client-onboarding",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.3519
+    },
+    {
+      "question": "After third follow-up who is notified?",
+      "expected_doc": "follow-up-cadence",
+      "retrieved_docs": [
+        "follow-up-cadence",
+        "follow-up-cadence",
+        "follow-up-cadence"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.506
+    },
+    {
+      "question": "What does incoming owner repeat back on handover call?",
+      "expected_doc": "incident-handover",
+      "retrieved_docs": [
+        "incident-handover",
+        "incident-handover",
+        "client-onboarding"
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "citation_correct": true,
+      "status": "answered",
+      "confidence": 0.6018
+    }
+  ]
+}
