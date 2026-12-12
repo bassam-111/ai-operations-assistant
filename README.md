@@ -53,6 +53,7 @@ publishing the eval instead of a marketing claim.
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt   # Flask only; core is stdlib
+.venv/bin/pip install -r requirements-dev.txt  # adds pinned pytest for tests
 .venv/bin/python app.py                     # http://127.0.0.1:5000
 .venv/bin/python cli.py "when do we escalate an SLA breach?"
 .venv/bin/python eval.py                    # regenerates eval_results.json
