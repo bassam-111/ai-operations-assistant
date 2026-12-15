@@ -69,6 +69,8 @@ python -m pytest -q
 
 These results use a small, clean, fictional corpus. Real operational data would require a larger held-out evaluation and likely lower scores.
 
+Note on refusal: all 48 evaluation questions are answerable from the corpus (answered rate 100%), so this evaluation does not measure refusal quality. The low-confidence `needs_review` path is covered by unit tests, not by the labelled evaluation; refusal precision/recall on unanswerable questions is unmeasured.
+
 ## API
 
 ```bash
