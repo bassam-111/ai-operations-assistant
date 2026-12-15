@@ -53,7 +53,7 @@ python cli.py "when do we escalate an SLA breach?"
 The app is deploy-ready for a hosted demo (gunicorn via `Procfile`, binds
 `0.0.0.0:$PORT` when `PORT` is set) over the same fictional SOP corpus. It
 is stateless — nothing you ask is stored — and a free/cheap dyno sleeps
-when idle, so the first request after a pause can take ~30 seconds to wake.
+when idle, so the first request after a pause can take up to about a minute to wake.
 
 ## Validation
 
