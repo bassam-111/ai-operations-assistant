@@ -1,103 +1,117 @@
 # AI Operations Assistant
 
-Local-first retrieval-augmented question answering over operations SOPs.
-Built by Bassam Zafar (Operations Executive, BS Artificial Intelligence,
-COMSATS University Islamabad) as an honest RAG MVP: it shows the full
-retrieval pipeline — chunking, indexing, retrieval, cited extractive
-answers, low-confidence refusal, and a labelled evaluation — without
-pretending to be an LLM product.
+[![Tests](https://img.shields.io/badge/tests-19%20passing-brightgreen)](#validation)
+![Python](https://img.shields.io/badge/Python-stdlib%20%2B%20Flask-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+A local-first retrieval assistant over fictional operations SOPs. It demonstrates the complete RAG-adjacent pipeline: chunking, indexing, retrieval, cited extractive answers, low-confidence refusal, and a labelled evaluation.
+
+Built by Bassam Zafar (Operations Executive, BS Artificial Intelligence, COMSATS University Islamabad) for operations and AI-automation roles.
+
+## Portfolio case study
+
+**Problem:** operations staff need answers from internal procedures, but an answer can be unsafe if it is uncited or confidently invented.
+
+**Build:** a transparent retrieval system that shows source documents, retrieval scores, and a review state for low-confidence questions. It does not send answers or automatically act.
+
+**Measured result:** on 48 labelled fictional questions, the system achieved 93.75% retrieval hit@1 and 100% hit@3.
+
+**Key limitation:** TF-IDF is not semantic retrieval and the corpus is small. The published evaluation is designed to expose that limitation rather than market a production-ready RAG claim.
 
 ## What it actually is
 
-- **Corpus:** 8 fictional SOPs/runbooks written for this demo
-  (SLA escalation, vendor invoices, client onboarding, follow-up cadence,
-  incident handover, deadline triage, refunds, data handling), split into
-  32 chunks by heading and paragraph. No real client data anywhere.
-- **Retrieval:** TF-IDF + cosine similarity, standard-library Python only.
-  This is **not** embeddings and **not** an LLM. No API key, no external
-  calls, runs fully offline.
-- **Answers:** extractive — sentences copied from the top retrieved chunks,
-  each followed by a citation marker like `[sla-escalation#2]`, with the
-  source document, heading, score, and snippet returned alongside.
-- **Refusal:** if the best retrieval score is below the confidence
-  threshold (0.20), the assistant returns `needs_review` and no answer,
-  instead of guessing. A human reviews those questions.
-- **Human approval:** every answer is labelled as requiring human approval
-  before anyone acts on it. Nothing is auto-sent anywhere.
-- **Optional LLM:** an `OptionalLLMRewriter` stub exists and is disabled by
-  default; it reads no key and makes no network call.
-
-## Measured evaluation
-
-`eval.py` runs 48 labelled questions (`data/eval_questions.json`), each
-with an expected source document, and writes `eval_results.json`.
-Measured on this corpus (rerun it yourself — no numbers are hard-coded):
-
-| Metric | Result |
-| --- | --- |
-| Questions | 48 |
-| Corpus | 8 documents, 32 chunks |
-| Retrieval hit@1 | 0.9375 |
-| Retrieval hit@3 | 1.0000 |
-| Citation correctness | 0.9375 |
-| Answered rate | 1.0000 |
-
-Citation correctness means: answered, first citation is the expected
-document, and its marker appears in the answer text. These numbers are
-on a small, clean, fictional corpus with questions written against it —
-expect much lower scores on real, messy SOPs. That gap is the point of
-publishing the eval instead of a marketing claim.
+- **Corpus:** 8 fictional operations SOPs, split into 32 chunks
+- **Retrieval:** TF-IDF + cosine similarity using Python standard-library code
+- **Answers:** extractive sentences followed by citation markers
+- **Refusal:** questions below a 0.20 retrieval threshold return `needs_review` and no answer
+- **Human review:** every answer is labelled for human approval before action
+- **No API dependency:** no LLM API, API key, embeddings service, or external network call
 
 ## Run it
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -r requirements.txt   # Flask only; core is stdlib
-.venv/bin/pip install -r requirements-dev.txt  # adds pinned pytest for tests
-.venv/bin/python app.py                     # http://127.0.0.1:5000
-.venv/bin/python cli.py "when do we escalate an SLA breach?"
-.venv/bin/python eval.py                    # regenerates eval_results.json
-.venv/bin/python -m pytest -q               # 19 tests
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+python app.py
 ```
 
-JSON API:
+Open `http://127.0.0.1:5000`.
+
+For Linux/macOS, activate with `source .venv/bin/activate`.
+
+CLI example:
+
+```bash
+python cli.py "when do we escalate an SLA breach?"
+```
+
+## Validation
+
+```bash
+python eval.py
+python -m pytest -q
+```
+
+- 19 tests cover retrieval, citation, refusal, malformed input, and API behavior
+- `eval.py` regenerates `eval_results.json` from 48 labelled questions
+- No metric in the README is a hard-coded claim: rerun the evaluation locally
+
+| Metric | Result |
+| --- | --- |
+| Questions | 48 |
+| Corpus | 8 documents, 32 chunks |
+| Retrieval hit@1 | 93.75% |
+| Retrieval hit@3 | 100% |
+| Citation correctness | 93.75% |
+| Answered rate | 100% |
+
+These results use a small, clean, fictional corpus. Real operational data would require a larger held-out evaluation and likely lower scores.
+
+## API
 
 ```bash
 curl -X POST http://127.0.0.1:5000/api/ask \
   -H 'Content-Type: application/json' \
-  -d '{"question": "Who approves a vendor invoice above the limit?"}'
+  -d '{"question":"Who approves a vendor invoice above the limit?"}'
 ```
 
-`GET /api/docs` lists the corpus; `GET /health` returns chunk count.
-Malformed requests return HTTP 400; low-confidence questions return
-HTTP 200 with `"status": "needs_review"` and no answer.
+- `POST /api/ask` answers or returns `needs_review`
+- `GET /api/docs` lists the corpus
+- `GET /health` reports the chunk count
+- Malformed requests return HTTP 400
 
 ## Architecture
 
-```
-corpus/*.md ──chunk by heading/paragraph──▶ TF-IDF index (rag.py)
-question ──tokenize──▶ cosine retrieval top-3 ──▶ confidence gate (0.20)
-   ├─ below gate ─▶ needs_review, no answer, human takes over
-   └─ above gate ─▶ extractive sentences + [doc#chunk] citations
-app.py  Flask UI + /api/ask JSON API      cli.py  terminal interface
-eval.py labelled retrieval/citation eval  tests/  retrieval, citation,
-        refusal, malformed input, API
+```text
+corpus/*.md
+  -> chunk by heading and paragraph
+  -> TF-IDF index (rag.py)
+question
+  -> tokenize and cosine retrieval
+  -> confidence gate
+  -> extractive answer + source citations
+  -> human review queue
 ```
 
 ## Limitations
 
-- TF-IDF matches words, not meaning: paraphrases with no shared vocabulary
-  will miss, and the refusal gate is a single tuned threshold.
-- Extractive answers can stitch sentences from two chunks; they are not
-  summarised or reasoned over, and can read awkwardly.
-- Corpus and eval questions are fictional and small; metrics do not
-  transfer to production SOPs.
-- No authentication, no persistence, no multi-user support — a local demo,
-  not a production service.
-- Next steps if this were real: embedding retrieval with a local model,
-  a larger held-out eval set written by ops staff, per-document access
-  control, and answer feedback logging for the needs-review queue.
+- TF-IDF matches words, not meaning
+- Paraphrases with no shared vocabulary can miss relevant SOPs
+- Extractive answers can read awkwardly or combine chunks
+- The corpus and evaluation are fictional and small
+- No authentication, persistence, or multi-user access control
+- This is a local demonstrator, not a production service
 
-## Licence
+## Roadmap
+
+1. Embedding retrieval with a local model
+2. Larger held-out evaluation written by operations staff
+3. Per-document access control
+4. Human feedback capture for the needs-review queue
+5. Optional local or hosted LLM rewriting behind strict citation checks
+
+## License
 
 MIT — see `LICENSE`.
