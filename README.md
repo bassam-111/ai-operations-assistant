@@ -48,6 +48,10 @@ CLI example:
 python cli.py "when do we escalate an SLA breach?"
 ```
 
+## Live demo
+
+**Try it:** https://ai-operations-assistant-43yq.onrender.com (fictional SOPs, nothing stored; free hosting sleeps when idle, first load can take up to about a minute)
+
 ## Live demo mode
 
 The app is deploy-ready for a hosted demo (gunicorn via `Procfile`, binds
