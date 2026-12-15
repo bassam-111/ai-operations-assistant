@@ -3,6 +3,7 @@
 [![Tests](https://img.shields.io/badge/tests-19%20passing-brightgreen)](#validation)
 ![Python](https://img.shields.io/badge/Python-stdlib%20%2B%20Flask-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/bassam-111/ai-operations-assistant)
 
 A local-first retrieval assistant over fictional operations SOPs. It demonstrates the complete RAG-adjacent pipeline: chunking, indexing, retrieval, cited extractive answers, low-confidence refusal, and a labelled evaluation.
 
